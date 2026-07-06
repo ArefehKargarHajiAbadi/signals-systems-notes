@@ -1,0 +1,221 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{setspace}
+\setstretch{1.3}
+
+% xepersian باید آخرین بسته باشد
+\usepackage{xepersian}
+
+% فونت‌ها
+\settextfont{Amiri}
+\setlatintextfont{Times New Roman}
+
+\title{چیت‌شیت جلسه اول: مفاهیم پایه‌ای سیگنال‌ها و سیستم‌ها}
+\author{
+	درس: سیگنال‌ها و سیستم‌ها \\
+	منبع: کتاب اوپنهایم \\
+	استاد: دکتر بابایی، دانشگاه صنعتی شریف \\
+	نام دانشجو: عارفه کارگر حاجی‌آبادی
+}
+\date{}
+
+\begin{document}
+	
+	\maketitle
+	
+	\section{مفهوم سیگنال (Signal)}
+	\begin{itemize}
+		\item سیگنال تابعی است که اطلاعاتی درباره‌ی رفتار یا طبیعت یک پدیده‌ی فیزیکی را حمل می‌کند.
+		\item به‌طور کلی با نماد $x(\cdot)$ نمایش داده می‌شود.
+	\end{itemize}
+	
+	\subsection*{ابعاد سیگنال}
+	\begin{itemize}
+		\item \textbf{یک‌بعدی (1D):} تابعی از یک متغیر مستقل، مثل زمان. مثال: سیگنال صوتی یا گفتار.
+		\item \textbf{دوبعدی (2D):} تابعی از دو متغیر مستقل، مثل مختصات مکانی. مثال: تصویر.
+	\end{itemize}
+	
+	\subsection*{دسته‌بندی بر اساس نوع متغیر مستقل}
+	\begin{itemize}
+		\item \textbf{پیوسته:} مانند $x(t)$
+		\item \textbf{گسسته:} مانند $x[n]$
+	\end{itemize}
+	
+	\section{مفهوم سیستم (System)}
+	\begin{itemize}
+		\item سیستم پردازشگری است که ورودی را گرفته و خروجی متناظر تولید می‌کند.
+		\item از دید ریاضی، سیستم یک نگاشت از سیگنال ورودی به سیگنال خروجی است.
+		\item تمرکز اصلی این درس بر روی \textbf{سیستم‌های خطی و تغییرناپذیر با زمان (LTI)} است.
+	\end{itemize}
+	
+	\subsection*{ایده‌ی اصلی LTI}
+	\begin{itemize}
+		\item سیگنال‌های پیچیده را می‌توان به ترکیب توابع پایه مانند سینوسی‌ها یا نمایی‌های مختلط نوشت.
+		\item این موضوع پایه‌ی بحث‌های فوریه در جلسات آینده است.
+		\item در سیستم‌های LTI، تحلیل ورودی‌های پیچیده با شکستن آن‌ها به اجزای ساده‌تر بسیار راحت‌تر می‌شود.
+	\end{itemize}
+	
+	\section{ماهیت متغیر مستقل}
+	\begin{itemize}
+		\item اگرچه معمولاً متغیر مستقل را «زمان» می‌نامیم، اما می‌تواند هر کمیت فیزیکی دیگری باشد.
+		\item مثال‌ها: توزیع بار الکتریکی روی یک خط، یا تصویر دوبعدی که متغیرهای مستقل آن مختصات مکانی هستند.
+	\end{itemize}
+	
+	\section{سیگنال‌های پیوسته و گسسته}
+	\begin{itemize}
+		\item \textbf{پیوسته در زمان:} متغیر مستقل می‌تواند هر مقدار حقیقی بگیرد.
+		\item \textbf{گسسته در زمان:} متغیر مستقل فقط مقادیر صحیح می‌گیرد.
+		\item نمونه‌برداری، فرآیند تبدیل سیگنال پیوسته به گسسته است.
+		\item در شرایط خاص، با نمونه‌برداری مناسب می‌توان اطلاعات سیگنال را بدون از دست دادن بازیابی کرد.
+	\end{itemize}
+	
+	\section{انرژی و توان سیگنال‌ها}
+	برای تحلیل سیگنال‌ها، از مربع قدرمطلق آن‌ها استفاده می‌شود.
+	
+	\subsection*{انرژی کل سیگنال}
+	\begin{itemize}
+		\item پیوسته:
+		\begin{equation}
+			E_\infty = \int_{-\infty}^{+\infty} |x(t)|^2 \, dt
+		\end{equation}
+		
+		\item گسسته:
+		\begin{equation}
+			E_\infty = \sum_{n=-\infty}^{+\infty} |x[n]|^2
+		\end{equation}
+	\end{itemize}
+	
+	\subsection*{توان متوسط سیگنال}
+	\begin{itemize}
+		\item پیوسته:
+		\begin{equation}
+			P_\infty = \lim_{T \to \infty} \frac{1}{2T} \int_{-T}^{T} |x(t)|^2 \, dt
+		\end{equation}
+		
+		\item گسسته:
+		\begin{equation}
+			P_\infty = \lim_{N \to \infty} \frac{1}{2N+1} \sum_{n=-N}^{N} |x[n]|^2
+		\end{equation}
+	\end{itemize}
+	
+	\subsection*{دسته‌بندی سیگنال‌ها بر اساس انرژی و توان}
+	\begin{enumerate}
+		\item \textbf{سیگنال انرژی:} اگر $0 < E_\infty < \infty$ آنگاه $P_\infty = 0$.
+		\item \textbf{سیگنال توان:} اگر $0 < P_\infty < \infty$ آنگاه $E_\infty = \infty$.
+		\item \textbf{نه انرژی و نه توان:} ممکن است هر دو بی‌نهایت باشند.
+	\end{enumerate}
+	
+	\subsection*{مثال‌ها}
+	\begin{itemize}
+		\item یک پالس مربعی تکی، نمونه‌ای از سیگنال انرژی است.
+		\item سیگنال‌های متناوب مانند سینوس، نمونه‌ای از سیگنال توان هستند.
+		\item سیگنال $x(t)=t$ نه انرژی است و نه توان.
+	\end{itemize}
+	
+	\section{تبدیلات روی متغیر مستقل}
+	
+	\subsection{سیگنال اصلی و شیفت زمانی}
+	فرم کلی شیفت زمانی به صورت $x(t-t_0)$ یا $x[n-n_0]$ است. اگر $t_0 > 0$ باشد، سیگنال تأخیر (به راست) و اگر $t_0 < 0$ باشد، تقدم (به چپ) خواهد داشت.
+	
+	\begin{figure}[h!]
+		\centering
+		\begin{minipage}{0.48\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{plots/original.png}
+			\caption{سیگنال اصلی $x(t)$}
+		\end{minipage}
+		\hfill
+		\begin{minipage}{0.48\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{plots/shift.png}
+			\caption{شیفت زمانی $x(t-1)$}
+		\end{minipage}
+	\end{figure}
+	
+	\subsection{معکوس و مقیاس‌بندی زمانی}
+	\begin{itemize}
+		\item \textbf{معکوس زمانی:} قرینه‌سازی شکل موج نسبت به محور عرض‌ها با $x(-t)$.
+		\item \textbf{مقیاس‌بندی زمانی:} فشرده‌سازی برای $a>1$ و بسط زمانی برای $0<a<1$ در فرم $x(at)$.
+	\end{itemize}
+	
+	\begin{figure}[h!]
+		\centering
+		\begin{minipage}{0.48\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{plots/reversal.png}
+			\caption{معکوس زمانی $x(-t)$}
+		\end{minipage}
+		\hfill
+		\begin{minipage}{0.48\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{plots/scaling.png}
+			\caption{فشرده‌سازی زمانی $x(2t)$}
+		\end{minipage}
+	\end{figure}
+	
+	\subsection{ترکیب شیفت و مقیاس}
+	فرم کلی ترکیب تبدیلات به صورت $x(at+b)$ است. برای رسم ابتدا جابه‌جایی (شیفت) به اندازه‌ی $b$ و سپس اعمال مقیاس $a$ توصیه می‌شود.
+	
+	\section{سیگنال‌های متناوب $(Periodic Signals)$}
+	سیگنال متناوب سیگنالی است که پس از یک بازه مشخص، خودش را تکرار کند.
+	\begin{equation}
+		x(t)=x(t+T) \quad , \quad x[n]=x[n+N]
+	\end{equation}
+	
+	\subsection*{تناوب در زمان گسسته}
+	همه‌ی سینوس‌های گسسته متناوب نیستند. شرط تناوب برای $x[n]=\cos(\omega_0 n)$ این است که نسبت فرکانس اصلی به دو پی ($\frac{\omega_0}{2\pi}$) یک عدد گویا باشد.
+	
+	
+	
+	\section{سیگنال‌های زوج و فرد}
+	سیگنال زوج دارای تقارن با رابطه $x(t)=x(-t)$ و سیگنال فرد دارای پادمتقارنی با رابطه $x(t)=-x(-t)$ است.
+	
+	\begin{equation}
+		x_e(t)=\frac{1}{2}\big[x(t)+x(-t)\big] \quad , \quad x_o(t)=\frac{1}{2}\big[x(t)-x(-t)\big]
+	\end{equation}
+	
+	\begin{figure}[h!]
+		\centering
+		\includegraphics[width=0.7\textwidth]{plots/even_odd.png}
+		\caption{تجزیه سیگنال به دو بخش زوج و فرد}
+	\end{figure}
+	
+	\newpage
+	\section{سیگنال‌های نمایی و سینوسی}
+	
+	\subsection{سیگنال نمایی حقیقی و مختلط}
+	نمایی حقیقی به صورت $Ce^{at}$ و نمایی مختلط کلی به صورت $C e^{at}$ با مقادیر مختلط است. بخش حقیقی نمایی مختلط نوسانی با پوش افزایشی یا کاهشی (میرا) ایجاد می‌کند:
+	\begin{equation}
+		\Re\{x(t)\}=|C|e^{rt}\cos(\omega_0 t+\theta)
+	\end{equation}
+	
+	\begin{figure}[h!]
+		\centering
+		\includegraphics[width=0.8\textwidth]{plots/exponential_sinusoid.png}
+		\caption{نوسان سینوسی میرا با پوش نمایی نزولی}
+	\end{figure}
+	
+	\section{اهداف اصلی تحلیل سیستم‌ها}
+	\begin{itemize}
+		\item \textbf{تحلیل:} اگر ورودی معلوم باشد، خروجی چیست؟
+		\item \textbf{طراحی:} چگونه سیستمی بسازیم که پاسخ مطلوب بدهد؟
+		\item \textbf{تشخیص الگو و یادگیری ماشین:} مثل تشخیص گفتار.
+		\item \textbf{مسائل معکوس:} از روی سیگنال دریافتی، عامل تولید آن را پیدا کنیم.
+		\item \textbf{مخابرات امن و رمزنگاری:} تغییر سیگنال برای پنهان‌سازی اطلاعات.
+	\end{itemize}
+	
+	\section*{جمع‌بندی}
+	\begin{itemize}
+		\item سیگنال ظرف اطلاعات است.
+		\item سیستم ابزار پردازش، تغییر یا استخراج اطلاعات از آن است.
+		\item هدف درس، یادگیری ابزارهای ریاضی برای تحلیل و طراحی این پردازشگرها، به‌ویژه سیستم‌های LTI است.
+	\end{itemize}
+	
+\end{document}
