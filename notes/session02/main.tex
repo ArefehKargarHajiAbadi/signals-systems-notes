@@ -1,0 +1,179 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{setspace}
+\setstretch{1.3}
+
+% xepersian باید آخرین بسته باشد
+\usepackage{xepersian}
+
+% فونت‌ها
+\settextfont{Amiri}
+\setlatintextfont{Times New Roman}
+
+% تعریف رنگ‌ها برای خوانایی بهتر
+\definecolor{sectioncolor}{RGB}{0, 102, 204}
+\definecolor{subsectioncolor}{RGB}{51, 153, 255}
+\definecolor{definitioncolor}{RGB}{204, 0, 0}
+\definecolor{propertycolor}{RGB}{0, 153, 76}
+
+% دستورات سفارشی
+\newcommand{\customsection}[1]{\section*{\textcolor{sectioncolor}{#1}}}
+\newcommand{\customsubsection}[1]{\subsection*{\textcolor{subsectioncolor}{#1}}}
+\newcommand{\definition}[1]{\textbf{\textcolor{definitioncolor}{تعریف:}} #1}
+
+\title{چیت‌شیت جلسه دوم: سیگنال‌های مهم، تناوب و سیگنال‌های پایه}
+\author{
+	درس: سیگنال‌ها و سیستم‌ها \\
+	منبع: کتاب اوپنهایم \\
+	استاد: دکتر بابایی، دانشگاه صنعتی شریف \\
+	نام دانشجو: عارفه کارگر حاجی‌آبادی
+}
+\date{}
+
+\begin{document}
+	
+	\maketitle
+	
+	%-------------------------------------------------------------------------------
+	% ادامه سیگنال‌های مهم و بررسی تناوب
+	%-------------------------------------------------------------------------------
+	\customsection{ادامه سیگنال‌های مهم و بررسی تناوب}
+	
+	\customsubsection{۱. هارمونیک‌های نمایی پیوسته}
+	مجموعه‌ای از سیگنال‌های نمایی مختلط که همگی دارای یک دوره تناوب مشترک ($T_0$) هستند، هارمونیک نامیده می‌شوند.
+	\begin{itemize}
+		\item \textbf{رابطه پایه:} $$ \phi_k(t) = e^{jk\omega_0 t} $$
+		که در آن $k$ یک عدد صحیح ($k = 0, \pm 1, \pm 2, \dots$) است.
+		\item \textbf{فرکانس پایه:} $$ \omega_0 = \frac{2\pi}{T_0} $$
+		\item \textbf{نکته تحلیلی:} تمامی این سیگنال‌ها در دوره تناوب $T_0$ مشترک هستند (هرچند دوره تناوب اصلی هارمونیک $k$ام برابر با $\frac{T_0}{|k|}$ است). این مفهوم، پایه و اساس سری فوریه است.
+	\end{itemize}
+	
+	\customsubsection{۲. سیگنال نمایی گسسته حقیقی}
+	فرم کلی این سیگنال به صورت $x[n] = C\alpha^n$ (یا $x[n] = Ce^{\beta n}$) است که در آن $C$ و $\alpha$ اعداد حقیقی هستند.
+	\begin{itemize}
+		\item اگر $|\alpha| > 1$: سیگنال صعودی (واگرا) است.
+		\item اگر $|\alpha| < 1$: سیگنال نزولی (همگرا به صفر) است.
+		\item اگر $\alpha < 0$: علامت سیگنال در هر نمونه یکی‌درمیان تغییر می‌کند (نوسانی متناوب‌الاشاره).
+	\end{itemize}
+	
+	\customsubsection{۳. سیگنال سینوسی تک‌فرکانس و نمایی مختلط گسسته}
+	برخلاف حالت پیوسته، سیگنال گسسته $x[n] = e^{j\omega_0 n}$ یا $x[n] = \cos(\omega_0 n)$ لزوماً متناوب نیست. \\
+	\textbf{اثبات شرط تناوب:} برای تناوب باید عدد صحیح $N > 0$ وجود داشته باشد که $x[n+N] = x[n]$.
+	$$ e^{j\omega_0(n+N)} = e^{j\omega_0 n} \implies e^{j\omega_0 N} = 1 $$
+	برای اینکه $e^{j\omega_0 N} = 1$ باشد، توان آن باید مضرب صحیحی از $j2\pi$ باشد. پس باید عدد صحیحی مثل $m$ وجود داشته باشد که:
+	$$ \omega_0 N = 2\pi m \implies \frac{\omega_0}{2\pi} = \frac{m}{N} $$
+	\begin{itemize}
+		\item \textbf{نتیجه‌گیری مهم:} سیگنال گسسته تنها زمانی متناوب است که $\omega_0$ مضرب گویایی از $\pi$ باشد (یعنی کسر $\frac{\omega_0}{2\pi}$ یک عدد گویا باشد).
+	\end{itemize}
+	
+	\customsubsection{۴. حل و تحلیل مثال‌های تناوب}
+	\begin{itemize}
+		\item \textbf{مثال ۱:} $x[n] = \cos(2n)$
+		\begin{itemize}
+			\item $\omega_0 = 2 \implies \frac{\omega_0}{2\pi} = \frac{2}{2\pi} = \frac{1}{\pi}$
+			\item \textbf{نتیجه:} چون $\pi$ عدد گنگ است، کسر حاصل گویا نیست. بنابراین سیگنال \textbf{غیرمتناوب} است.
+		\end{itemize}
+		\item \textbf{مثال ۲:} $x[n] = \cos(\frac{\pi}{7}n)$
+		\begin{itemize}
+			\item $\omega_0 = \frac{\pi}{7} \implies \frac{\omega_0}{2\pi} = \frac{1}{14} = \frac{m}{N}$
+			\item \textbf{نتیجه:} متناوب است. دوره تناوب اصلی $N=14$.
+		\end{itemize}
+		\item \textbf{مثال ۳:} $x[n] = \cos(\frac{3\pi}{7}n)$
+		\begin{itemize}
+			\item $\omega_0 = \frac{3\pi}{7} \implies \frac{\omega_0}{2\pi} = \frac{3}{14} = \frac{m}{N}$
+			\item \textbf{نتیجه:} متناوب است. دوره تناوب اصلی $N=14$.
+		\end{itemize}
+		\item \textbf{مثال ۴ (ترکیب دو سیگنال):} $x[n] = e^{j\frac{2\pi}{3}n} + e^{j\frac{3\pi}{4}n}$
+		\begin{itemize}
+			\item بخش اول ($x_1[n]$): $\frac{\omega_1}{2\pi} = \frac{1}{3} \implies N_1 = 3$
+			\item بخش دوم ($x_2[n]$): $\frac{\omega_2}{2\pi} = \frac{3}{8} \implies N_2 = 8$
+			\item \textbf{محاسبه تناوب کل:} $N = \text{LCM}(N_1, N_2) = \text{LCM}(3, 8) = 24$
+		\end{itemize}
+	\end{itemize}
+	
+	%-------------------------------------------------------------------------------
+	% فرکانس در زمان گسسته و سیگنال‌های پایه
+	%-------------------------------------------------------------------------------
+	\customsection{فرکانس در زمان گسسته و سیگنال‌های پایه}
+	
+	\customsubsection{۱. تفاوت رفتار فرکانسی در سیگنال‌های گسسته و پیوسته}
+	\begin{itemize}
+		\item \textbf{در زمان پیوسته:} با افزایش فرکانس $\omega$، سرعت تغییرات سیگنال همواره بیشتر می‌شود و بی‌نهایت هارمونیک متمایز داریم.
+		\item \textbf{در زمان گسسته:} به دلیل خاصیت $e^{j(\omega+2\pi)n} = e^{j\omega n}$، فرکانس‌های گسسته دارای تناوب $2\pi$ هستند. در نتیجه، تعداد هارمونیک‌های گسسته محدود است ($N$ هارمونیک متمایز).
+	\end{itemize}
+	
+	\customsubsection{۲. سیگنال‌های پایه گسسته (ضربه و پله)}
+	\begin{itemize}
+		\item \textbf{ضربه واحد گسسته:} $$ \delta[n] = \begin{cases} 1, & n = 0 \\ 0, & n \neq 0 \end{cases} $$
+		\item \textbf{پله واحد گسسته:} $$ u[n] = \begin{cases} 1, & n \ge 0 \\ 0, & n < 0 \end{cases} $$
+	\end{itemize}
+	
+	\customsubsection{۳. ارتباط بین پله و ضربه در زمان گسسته}
+	\begin{itemize}
+		\item \textbf{تفاضل:} $$ \delta[n] = u[n] - u[n-1] $$
+		\item \textbf{جمع‌شونده:} $$ u[n] = \sum_{k=-\infty}^{n} \delta[k] $$
+	\end{itemize}
+	
+	\customsubsection{۴. خواص مهم سیگنال ضربه گسسته}
+	\begin{itemize}
+		\item \textbf{ضرب در مبدأ:} $$ x[n]\delta[n] = x[0]\delta[n] $$
+		\item \textbf{ضرب با شیفت زمانی:} $$ x[n]\delta[n-n_0] = x[n_0]\delta[n-n_0] $$
+		\item \textbf{تجزیه سیگنال:} $$ x[n] = \sum_{k=-\infty}^{\infty} x[k]\delta[n-k] $$
+	\end{itemize}
+	
+	\customsubsection{۵. معادل‌سازی با زمان پیوسته}
+	\begin{itemize}
+		\item \textbf{پله واحد پیوسته:} $u(t) = 1$ برای $t > 0$ (و برای $t < 0$ صفر است).
+		\item \textbf{ارتباط با ضربه پیوسته:} $$ u(t) = \int_{-\infty}^{t} \delta(\tau) d\tau $$
+	\end{itemize}
+	
+	%-------------------------------------------------------------------------------
+	% تحلیل سیگنال ضربه و پله در زمان پیوسته
+	%-------------------------------------------------------------------------------
+	\customsection{تحلیل سیگنال ضربه و پله در زمان پیوسته}
+	
+	\customsubsection{۱. ارتباط پله و ضربه (مشتق و انتگرال)}
+	\begin{itemize}
+		\item \textbf{مشتق‌گیری:} $$ \delta(t) = \frac{du(t)}{dt} $$
+		\item \textbf{انتگرال‌گیری:} $$ u(t) = \int_{-\infty}^{t} \delta(\tau) d\tau $$
+	\end{itemize}
+	
+	\customsubsection{۲. مفهوم مساحت (سطح) در تابع ضربه}
+	\begin{itemize}
+		\item مساحت زیر نمودار $\delta(t)$ برابر با ۱ است: $$ \int_{-\infty}^{\infty} \delta(t) dt = 1 $$
+		\item ضریب تابع ضربه نشان‌دهنده سطح آن است: $$ \int_{-\infty}^{\infty} k\delta(t) dt = k $$
+	\end{itemize}
+	
+	\customsubsection{۳. خواص ضرب تابع ضربه (ویژگی نمونه‌برداری)}
+	\begin{itemize}
+		\item \textbf{در مبدأ زمان:} $$ x(t)\delta(t) = x(0)\delta(t) $$
+		\item \textbf{با شیفت زمانی:} $$ x(t)\delta(t-t_0) = x(t_0)\delta(t-t_0) $$
+		\item \textbf{انتگرال‌گیری:} $$ \int_{-\infty}^{\infty} x(t)\delta(t-t_0) dt = x(t_0) $$
+	\end{itemize}
+	
+	\customsubsection{۴. چالش عدم پیوستگی در لحظه ضربه}
+	اگر تابع $x(t)$ در نقطه‌ی ضربه ناپیوستگی پرشی داشته باشد:
+	$$ x(t)\delta(t) = \left( \frac{x(0^+) + x(0^-)}{2} \right) \delta(t) $$
+	
+	\customsubsection{۵. مقیاس‌بندی زمانی تابع ضربه}
+	فرمول کلی:
+	$$ \delta(at) = \frac{1}{|a|}\delta(t) $$
+	\begin{itemize}
+		\item \textbf{مثال:} $$ \delta(2t) = \frac{1}{2}\delta(t) $$
+	\end{itemize}
+	
+	\customsubsection{۶. نمایش نمودار بر حسب $u(t)$ و مشتق‌گیری}
+	\begin{itemize}
+		\item \textbf{مدل‌سازی پالس مستطیلی:} $$ x(t) = u(t) - u(t-T) $$
+		\item \textbf{محاسبه مشتق (تولید ضربه):} $$ \frac{dx(t)}{dt} = \delta(t) - \delta(t-T) $$
+	\end{itemize}
+	
+\end{document}
