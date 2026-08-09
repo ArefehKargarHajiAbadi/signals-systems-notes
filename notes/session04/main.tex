@@ -1,0 +1,108 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{setspace}
+\setstretch{1.3}
+
+% xepersian باید آخرین بسته باشد
+\usepackage{xepersian}
+
+% فونت‌ها
+\settextfont{Amiri}
+\setlatintextfont{Times New Roman}
+
+% تعریف رنگ‌ها برای خوانایی بهتر
+\definecolor{sectioncolor}{RGB}{0, 102, 204}
+\definecolor{subsectioncolor}{RGB}{51, 153, 255}
+\definecolor{definitioncolor}{RGB}{204, 0, 0}
+\definecolor{propertycolor}{RGB}{0, 153, 76}
+
+% دستورات سفارشی
+\newcommand{\customsection}[1]{\section*{\textcolor{sectioncolor}{#1}}}
+\newcommand{\customsubsection}[1]{\subsection*{\textcolor{subsectioncolor}{#1}}}
+\newcommand{\definition}[1]{\textbf{\textcolor{definitioncolor}{تعریف:}} #1}
+
+\title{چیت‌شیت جلسه چهارم: سیستم‌های خطی و تغییرناپذیر با زمان (LTI) و کانولوشن}
+\author{
+	درس: سیگنال‌ها و سیستم‌ها \\
+	منبع: کتاب اوپنهایم \\
+	استاد: دکتر بابایی، دانشگاه صنعتی شریف \\
+	نام دانشجو: عارفه کارگر حاجی‌آبادی
+}
+\date{}
+
+\begin{document}
+	
+	\maketitle
+	
+	%-------------------------------------------------------------------------------
+	% معرفی سیستم‌های LTI
+	%-------------------------------------------------------------------------------
+	\customsection{سیستم‌های LTI و عملگر کانولوشن}
+	
+	مهم‌ترین دستاورد سیستم‌های خطی و تغییرناپذیر با زمان (LTI) این است که اگر تنها «پاسخ سیستم به تابع ضربه» (یعنی $h[n]$ یا $h(t)$) را بدانیم، می‌توانیم خروجی سیستم را به ازای \textbf{هر ورودی دلخواهی} محاسبه کنیم.
+	
+	\customsubsection{۱. نمایش سیگنال‌ها بر حسب توابع ضربه (خاصیت غربالی)}
+	هر سیگنال دلخواه را می‌توان به عنوان ترکیبی خطی از توابع ضربه شیفت‌یافته و وزن‌دار بیان کرد:
+	\begin{itemize}
+		\item \textbf{زمان گسسته:} سیگنال $x[n]$ مجموعه‌ای از ضربه‌های گسسته (مانند نمونه‌های دیجیتال) است:
+		$$ x[n] = \sum_{k=-\infty}^{+\infty} x[k] \delta[n-k] $$
+		\item \textbf{زمان پیوسته:} سیگنال $x(t)$ به صورت انتگرالی از ضربه‌های پیوسته نوشته می‌شود:
+		$$ x(t) = \int_{-\infty}^{+\infty} x(\tau) \delta(t-\tau) d\tau $$
+	\end{itemize}
+	
+	\customsubsection{۲. استخراج رابطه کانولوشن در سیستم‌های LTI}
+	با اعمال ورودی $x[n]$ به یک سیستم LTI، خروجی $y[n]$ طی مراحل زیر به دست می‌آید:
+	\begin{enumerate}
+		\item \textbf{پاسخ به ضربه:} فرض می‌کنیم $ \delta[n] \xrightarrow{\text{LTI}} h[n] $.
+		\item \textbf{تغییرناپذیری با زمان:} اگر ورودی شیفت پیدا کند، خروجی نیز به همان اندازه شیفت می‌یابد: $ \delta[n-k] \xrightarrow{\text{LTI}} h[n-k] $.
+		\item \textbf{خطی بودن (جمع‌پذیری و همگنی):} پاسخ به مجموع وزن‌دار ضربه‌ها، برابر با مجموع وزن‌دار پاسخ‌هاست.
+	\end{enumerate}
+	
+	\textbf{نتیجه (مجموع کانولوشن گسسته):}
+	$$ y[n] = x[n] * h[n] = \sum_{k=-\infty}^{+\infty} x[k] h[n-k] $$
+	
+	\textbf{نتیجه (انتگرال کانولوشن پیوسته - حد‌گیری از $\Delta \to 0$):}
+	$$ y(t) = x(t) * h(t) = \int_{-\infty}^{+\infty} x(\tau) h(t-\tau) d\tau $$
+	
+	%-------------------------------------------------------------------------------
+	% خواص کانولوشن
+	%-------------------------------------------------------------------------------
+	\customsection{خواص کانولوشن و اتصالات سیستم‌های LTI}
+	عملگر کانولوشن دارای خواص ریاضی مهمی است که تحلیل شبکه‌های متشکل از چند سیستم را بسیار ساده می‌کند:
+	
+	\begin{itemize}
+		\item \textbf{خاصیت جابه‌جایی (Commutativity):} 
+		$$ x*h = h*x $$
+		\textit{نتیجه سیستمی:} در اتصال \textbf{سری (توالی)} دو سیستم LTI، می‌توان جای دو سیستم را عوض کرد بدون اینکه خروجی نهایی تغییر کند ($ h_1 * h_2 = h_2 * h_1 $).
+		
+		\item \textbf{خاصیت توزیع‌پذیری روی جمع (Distributivity):} 
+		$$ x * (h_1 + h_2) = x*h_1 + x*h_2 $$
+		\textit{نتیجه سیستمی:} اتصال \textbf{موازی} دو سیستم LTI معادل با یک سیستم با پاسخ ضربه $ h_{eq} = h_1 + h_2 $ است.
+		
+		\item \textbf{خاصیت شرکت‌پذیری (Associativity):} 
+		$$ x * (h_1 * h_2) = (x * h_1) * h_2 $$
+		\textit{نتیجه سیستمی:} ترکیب سری چند سیستم را می‌توان با یک پاسخ ضربه معادل ($ h_{eq} = h_1 * h_2 $) جایگزین کرد.
+	\end{itemize}
+	
+	%-------------------------------------------------------------------------------
+	% مثال حل شده
+	%-------------------------------------------------------------------------------
+	\customsection{مثال حل‌شده (زمان پیوسته)}
+	
+	محاسبه خروجی سیستمی با پاسخ ضربه $ h(t) = u(t) $ (سیستم انتگرال‌گیر) به ورودی $ x(t) = e^{-at}u(t) $:
+	
+	با استفاده از انتگرال کانولوشن برای $ t \ge 0 $:
+	$$ y(t) = \int_{0}^{t} e^{-a\tau} (1) d\tau = \left[ \frac{-1}{a} e^{-a\tau} \right]_{0}^{t} = \frac{1}{a} (1 - e^{-at}) $$
+	
+	پاسخ نهایی برای تمام زمان‌ها:
+	$$ y(t) = \frac{1}{a} (1 - e^{-at}) u(t) $$
+	
+\end{document}
